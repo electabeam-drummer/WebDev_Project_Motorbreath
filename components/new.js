@@ -10,11 +10,21 @@ function lightMode() {
 
 function validateForm() {
         event.preventDefault();   // Stop page reload
-        let x = document.forms["myForm"]["fname"].value;
-        if (x === "") {
-                alert("Name must be filled out");
-                return;
+        let fname = document.getElementById("fname").value;
+        let lname = document.getElementById("lname").value;
+        let email = document.getElementById("email").value;
+
+        if (fname == "" || email == "" || lname == "") {
+	        alert("Name and email are required");
+	}
+
+        else {
+                let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                        alert("Please enter a valid email address");
+                }
         }
+
 
         console.log(x);
 }

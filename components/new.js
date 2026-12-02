@@ -23,8 +23,5 @@ function validateForm() {
                         alert("Please enter a valid email address");
                 }
         }
-
-
-        console.log(x);
 }
 
